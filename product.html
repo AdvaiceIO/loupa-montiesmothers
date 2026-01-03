@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everyday Montessori at Home - Interactive Workbook for Parents</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #EFECE6;
+            color: #503724;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(239, 236, 230, 0.98);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(80, 55, 36, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #503724;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #8C7467;
+        }
+
+        .nav-link {
+            color: #503724;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            background-color: #DED8CD;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #8C7467;
+            color: #EFECE6;
+            transform: translateY(-2px);
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #8C7467, #DED8CD);
+            width: 0%;
+            z-index: 999;
+            transition: width 0.1s ease;
+        }
+
+        /* Featured Product Section */
+        .featured-product {
+            margin-top: 100px;
+            padding: 5rem 0;
+            background-color: #EFECE6;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .product-image {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.15);
+        }
+
+        .product-info {
+            position: sticky;
+            top: 120px;
+        }
+
+        .product-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #503724;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            color: #8C7467;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .star-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            color: #FFA500;
+            font-size: 1.2rem;
+        }
+
+        .review-count {
+            color: #8C7467;
+            font-size: 0.95rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #8C7467, #a68877);
+            color: #EFECE6;
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(140, 116, 103, 0.3);
+            border: none;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(140, 116, 103, 0.4);
+        }
+
+        details {
+            background-color: #DED8CD;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            cursor: pointer;
+        }
+
+        summary {
+            font-weight: 700;
+            color: #503724;
+            font-size: 1.1rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8C7467;
+        }
+
+        details[open] summary::after {
+            content: '−';
+        }
+
+        details p {
+            margin-top: 1rem;
+            line-height: 1.8;
+            color: #503724;
+        }
+
+        /* Image with Text Sections */
+        .image-text-section {
+            padding: 6rem 0;
+        }
+
+        .image-text-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .image-text-grid.reverse {
+            direction: rtl;
+        }
+
+        .image-text-grid.reverse > * {
+            direction: ltr;
+        }
+
+        .section-image {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.15);
+        }
+
+        .section-content h2 {
+            font-size: 2.5rem;
+            color: #503724;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #503724;
+            margin-bottom: 1rem;
+        }
+
+        .section-content ul {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .section-content ul li {
+            padding-left: 2rem;
+            position: relative;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .section-content ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #8C7467;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            padding: 6rem 0;
+            background-color: #DED8CD;
+        }
+
+        .comparison-section h2 {
+            font-size: 2.5rem;
+            color: #503724;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .comparison-table {
+            background-color: #EFECE6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(80, 55, 36, 0.15);
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            border-bottom: 2px solid #DED8CD;
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-header {
+            background-color: #8C7467;
+            color: #EFECE6;
+            font-weight: 700;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .comparison-cell {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .comparison-cell.feature {
+            background-color: #DED8CD;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .check {
+            color: #4CAF50;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cross {
+            color: #D32F2F;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 0;
+            background-color: #EFECE6;
+        }
+
+        .faq-section h2 {
+            font-size: 2.5rem;
+            color: #503724;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .faq-grid {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: 6rem 0;
+            background-color: #DED8CD;
+        }
+
+        .reviews-section h2 {
+            font-size: 2.5rem;
+            color: #503724;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background-color: #EFECE6;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(80, 55, 36, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: #503724;
+            font-size: 1.1rem;
+        }
+
+        .review-date {
+            color: #8C7467;
+            font-size: 0.9rem;
+        }
+
+        .review-stars {
+            color: #FFA500;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            line-height: 1.7;
+            color: #503724;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .product-grid,
+            .image-text-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .image-text-grid.reverse {
+                direction: ltr;
+            }
+
+            .product-info {
+                position: static;
+            }
+
+            .product-name,
+            .section-content h2 {
+                font-size: 2rem;
+            }
+
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-cell.feature {
+                background-color: #8C7467;
+                color: #EFECE6;
+                text-align: center;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-link {
+                padding: 0.4rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .featured-product {
+                margin-top: 80px;
+                padding: 3rem 0;
+            }
+
+            .product-name {
+                font-size: 1.5rem;
+            }
+
+            .product-price {
+                font-size: 1.5rem;
+            }
+
+            .section-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .image-text-section,
+            .comparison-section,
+            .faq-section,
+            .reviews-section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">Everyday Montessori at Home</a>
+            <a href="/" class="nav-link">Home</a>
+        </div>
+    </nav>
+
+    <!-- Scroll Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Featured Product Section -->
+    <section class="featured-product">
+        <div class="container">
+            <div class="product-grid">
+                <div>
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/montiesmothers/hero.png" alt="Everyday Montessori at Home Workbook" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h1 class="product-name">Everyday Montessori at Home: Interactive Workbook for Busy Parents</h1>
+                    <div class="star-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="review-count">(127 reviews)</span>
+                    </div>
+                    <p class="product-price">$39.95</p>
+                    <a href="https://advaice.io" class="cta-button">Get Instant Access Now</a>
+                    <details>
+                        <summary>What's Inside This Workbook?</summary>
+                        <p>This comprehensive interactive workbook is specifically designed for working parents and caregivers of 3-5 year olds who want to integrate authentic Montessori principles into their daily routines without the overwhelm. Inside, you'll discover 50+ simple, screen-free activities using materials you already have at home—no expensive wooden toys or special equipment required. Each activity is thoughtfully designed to promote independence, develop fine motor skills, and encourage sensory exploration while respecting your child's natural development.</p>
+                        <p>The workbook includes step-by-step guides for creating a Montessori-aligned home environment, practical tips for busy schedules, and printable activity cards you can reference quickly. You'll learn how to transform everyday moments—from meal prep to laundry folding—into meaningful learning opportunities that build your child's confidence and capabilities. Plus, you'll receive guidance on fostering independence without formal Montessori training, making this approach accessible to every family.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image with Text (Image Right) -->
+    <section class="image-text-section">
+        <div class="container">
+            <div class="image-text-grid">
+                <div class="section-content">
+                    <h2>Transform Everyday Moments Into Learning Opportunities</h2>
+                    <p>You don't need a dedicated playroom or expensive materials to create a Montessori environment. This workbook shows you how to use what you already have—kitchen utensils, buttons, fabric scraps, and natural objects—to create engaging activities that captivate your child's attention.</p>
+                    <p>Each activity takes 15 minutes or less to set up and can be adapted to your child's unique interests and developmental stage. You'll discover how to:</p>
+                    <ul>
+                        <li>Create purposeful activities using household items</li>
+                        <li>Foster independence through practical life skills</li>
+                        <li>Develop fine motor skills with everyday materials</li>
+                        <li>Build concentration and focus naturally</li>
+                        <li>Encourage sensory exploration without screens</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/montiesmothers/hero.png" alt="Simple Montessori Activities at Home" class="section-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image with Text (Image Left) -->
+    <section class="image-text-section" style="background-color: #DED8CD;">
+        <div class="container">
+            <div class="image-text-grid reverse">
+                <div>
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/montiesmothers/hero.png" alt="Child Engaged in Independent Learning" class="section-image">
+                </div>
+                <div class="section-content">
+                    <h2>Built for Busy Parents Who Want More Quality Time</h2>
+                    <p>As a working parent or busy caregiver, you want to provide enriching experiences for your child, but you don't have hours for complicated prep work. This workbook respects your time constraints while helping you create meaningful moments of connection and learning.</p>
+                    <p>You'll receive practical strategies for integrating Montessori principles into your existing routines—during meal preparation, before bedtime, or on weekend mornings. No formal training required. No guilt about not doing enough. Just simple, effective activities that work for real families with real schedules.</p>
+                    <ul>
+                        <li>Quick-start activities that take minutes to set up</li>
+                        <li>Flexible routines that adapt to your schedule</li>
+                        <li>Age-appropriate progressions for 3-5 year olds</li>
+                        <li>Troubleshooting guides for common challenges</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2>What You Get With This Workbook</h2>
+            <div class="comparison-table">
+                <div class="comparison-row">
+                    <div class="comparison-header">Feature</div>
+                    <div class="comparison-header">With This Workbook</div>
+                    <div class="comparison-header">Without It</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell feature">50+ Ready-to-Use Activities</div>
+                    <div class="comparison-cell"><span class="check">✓</span><br>Structured, tested activities</div>
+                    <div class="comparison-cell"><span class="cross">✗</span><br>Endless searching online</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell feature">Uses Household Items</div>
+                    <div class="comparison-cell"><span class="check">✓</span><br>No expensive materials needed</div>
+                    <div class="comparison-cell"><span class="cross">✗</span><br>$200+ on Montessori toys</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell feature">15-Minute Setup Time</div>
+                    <div class="comparison-cell"><span class="check">✓</span><br>Quick and simple prep</div>
+                    <div class="comparison-cell"><span class="cross">✗</span><br>Hours of trial and error</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell feature">Age-Specific Guidance</div>
+                    <div class="comparison-cell"><span class="check">✓</span><br>Tailored for 3-5 year olds</div>
+                    <div class="comparison-cell"><span class="cross">✗</span><br>Generic advice that doesn't fit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <details>
+                        <summary>Do I need any Montessori training to use this workbook?</summary>
+                        <p>Absolutely not! This workbook is designed specifically for parents with no formal Montessori training. Every activity includes clear, step-by-step instructions with photos, explanations of the Montessori principles behind each activity, and tips for adapting to your child's needs. You'll learn the "why" behind each activity so you can confidently guide your child's learning journey without any specialized background.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>Will I need to buy expensive Montessori materials?</summary>
+                        <p>Not at all! One of the key benefits of this workbook is that every single activity uses materials you already have at home or can find at your local dollar store. We're talking about things like measuring cups, dried beans, buttons, fabric scraps, cardboard boxes, and natural objects from your backyard. The workbook includes a simple household materials checklist, but most families find they already have 80-90% of what they need.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>How much time do these activities take to set up and supervise?</summary>
+                        <p>Each activity is designed with busy parents in mind and takes 15 minutes or less to set up. Once prepared, many activities allow for independent play for 20-45 minutes, giving you time to prepare meals, work, or simply observe your child's development. The workbook includes "Quick Start" activities that take under 5 minutes to prepare for those especially busy days, as well as more involved weekend projects when you have extra time.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>What if my child isn't interested in these activities?</summary>
+                        <p>The workbook includes a comprehensive section on "Following Your Child's Lead" with strategies for introducing new activities, adapting them to your child's specific interests, and recognizing when to move on. With 50+ different activities spanning practical life, sensory exploration, fine motor development, and early academics, you'll find plenty of options that resonate with your unique child. Plus, you'll learn the Montessori approach to observation, helping you understand what truly engages your child at their current developmental stage.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2>What Parents Are Saying</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Sarah Mitchell</span>
+                        <span class="review-date">March 15, 2024</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"As a full-time working mom, I was drowning in Pinterest ideas that never worked out. This workbook changed everything! The activities are so practical and use things we already have. My 4-year-old daughter now sets up her own activities every morning and has become so much more independent. Best $40 I've ever spent on parenting resources!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">James Chen</span>
+                        <span class="review-date">March 8, 2024</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"I was skeptical about Montessori because I thought it required expensive materials and a lot of time. This workbook proved me completely wrong. The household materials checklist helped me realize I already had everything needed. My son's concentration has improved dramatically, and he's so proud of his new abilities. The 15-minute setup time is perfect for our busy schedule."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Emily Rodriguez</span>
+                        <span class="review-date">February 28, 2024</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Finally, a Montessori resource that doesn't require me to be a stay-at-home parent with unlimited time! The activities are brilliantly simple yet so effective. My 3-year-old twins are learning practical skills like pouring, sorting, and self-care while I prepare dinner. The troubleshooting section has been invaluable when activities don't go as planned. Highly recommend to any parent wanting screen-free activities!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Marcus Thompson</span>
+                        <span class="review-date">February 20, 2024</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"This workbook has transformed our weekend mornings from chaotic screen time to peaceful, purposeful activities. My 5-year-old daughter is developing fine motor skills I didn't even know she needed, and I'm learning so much about child development in the process. The age-specific guidance ensures activities are challenging but not frustrating. Worth every penny!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Lisa Patel</span>
+                        <span class="review-date">February 12, 2024</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"I've tried several Montessori books and courses, but they all felt overwhelming and unrealistic for our busy family. This workbook is different—it meets you where you are. The activities integrate seamlessly into our daily routines, and I love that I don't need any special training. My son's independence and confidence have grown so much in just six weeks. Every parent of a preschooler should have this!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', function() {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight - windowHeight;
+            const scrolled = window.scrollY;
+            const progress = (scrolled / documentHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        });
+    </script>
+</body>
+</html>
